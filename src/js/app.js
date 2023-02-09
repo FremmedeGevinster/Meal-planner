@@ -1223,13 +1223,54 @@ function generateInstructions(mealCard, instructions) {
 
 }
 
-function displayMeal(mealID) {
+function displayMeal(MealTotal) {
     const newMealCard = makeMealCard();
-    generateCalories(newMealCard, meal1Nut);
-    generateTitleImg(newMealCard, meal1Total.title, meal1Total.image);
-    generateIngredients(newMealCard, meal1Total.extendedIngredients);
-    generateInstructions(newMealCard, meal1Total.instructions);
+    //generateCalories(newMealCard, meal1Nut);
+    generateTitleImg(newMealCard, MealTotal.title, MealTotal.image);
+    generateIngredients(newMealCard, MealTotal.extendedIngredients);
+    generateInstructions(newMealCard, MealTotal.instructions);
     mealWrapper.appendChild(newMealCard);
+}
+
+async function fetchObjects(calories) {
+    let MealPlanObject;
+    let MealTotalObjects;
+
+    const optionsMealPlan = {
+        method: 'GET',
+        headers: {
+            'X-RapidAPI-Key': '363ac49b8emsh6012e27c97d6ee5p10ad12jsn7e6ef5daf092',
+            'X-RapidAPI-Host': 'spoonacular-recipe-food-nutrition-v1.p.rapidapi.com'
+        }
+    };
+    
+    await fetch('https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/mealplans/generate?timeFrame=day&targetCalories=2800', optionsMealPlan)
+    .then(response => response.json())
+    .then(response => MealPlanObject = response)
+    .catch(err => console.error(err));
+
+    const IDArr = [];
+    await MealPlanObject.meals.forEach(meal => {
+        IDArr.push(meal.id);
+    });
+    
+    const totalOptions = {
+        method: 'GET',
+        headers: {
+            'X-RapidAPI-Key': '363ac49b8emsh6012e27c97d6ee5p10ad12jsn7e6ef5daf092',
+            'X-RapidAPI-Host': 'spoonacular-recipe-food-nutrition-v1.p.rapidapi.com'
+        }
+    };
+    
+    await fetch(`https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/informationBulk?ids=${IDArr[0]}%2C${IDArr[1]}%2C${IDArr[2]}`, totalOptions)
+    .then(response => response.json())
+    .then(response => MealTotalObjects = response)
+    .catch(err => console.error(err));
+
+    MealTotalObjects.forEach(mealTotOjb => {
+        displayMeal(mealTotOjb);
+    });
+
 }
 
 save.addEventListener("click", function() {
@@ -1239,10 +1280,7 @@ save.addEventListener("click", function() {
     } else if (isNaN(num)) {
         alert("Not a number!");
     } else {
-        // Fetch automatically
+        fetchObjects(num);
     }
     calorieGoal.value = null;
 });
-
-
-displayMeal();

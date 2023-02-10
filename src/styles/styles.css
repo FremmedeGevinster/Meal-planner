@@ -35,15 +35,16 @@ nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    gap: 5rem;
 }
 
 .mealWrapper {
     border-top: 1px solid gray;
     padding-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
+    justify-content: space-around;
 }
-
-
 
 .meal-card {
     position: relative;
@@ -127,3 +128,33 @@ nav {
 .food-macros {
     font-weight: 500;
 }   
+
+.statWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.statDiv {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 2rem;
+}
+
+.totalStats {
+    margin-top: 2.5rem !important;
+    display: flex;
+    max-height: 100px;
+}
+
+.choises {
+    margin-top: 2.5rem !important;
+}
+
+.stats {
+    display: flex;
+    gap: 0.5rem;
+}

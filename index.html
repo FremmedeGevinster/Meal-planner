@@ -16,14 +16,23 @@
     </nav>
 
     <div class="mainWrapper">
-        <section class="statWrapper midWrap">
-            <div class="options">OPTIONS TAB</div>
-            <input type="text" placeholder="calorie goal" id="calorieGoal">
-            <button id="save">Save</button>
+        <section class="statWrapper midWrap choises">
+            <div class="statDiv">
+                <input type="text" placeholder="calorie goal" id="calorieGoal">
+                <input type="text" placeholder="number of meals" value="" id="numberMeals">
+                <input type="text" placeholder="allergies">
+                <input type="text" placeholder="diet restriction">
+            </div>
+            <button id="save">Submit</button>
         </section>
 
-        <section class="statWrapper midWrap">
-            <div class="stats">STATS TAB</div>
+        <section class="statWrapper midWrap totalStats">
+            <div class="stats" id="stats">
+                <div class="kcal">0 kcal</div>
+                <div class="protein">0P</div>
+                <div class="carbs">0C</div>
+                <div class="fat">0F</div>
+            </div>
         </section>
         
         <section class="mealWrapper midWrap">
@@ -129,9 +138,31 @@
 
 
     <footer>
-
+        
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.3/dist/Chart.min.js"></script>
     <script src="./src/js/app.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+<!--  
+    COMING SOON:
+        - Automatically fetch nutrition
+        - 1000-10000 calorie range.
+        - Option of allergies
+        - Option for food restrictions
+        - Chart to show % macros
+        - Add Error checks for ALL inputs!
+
+    BIG CHANGES:
+        - Weight tracker
+        - Clean design
+        - Local saving?
+
+-->

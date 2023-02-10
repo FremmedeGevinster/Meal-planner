@@ -8,13 +8,13 @@ body {
     padding: 0;
     box-sizing: border-box;
     line-height: 1.5;
-    background: #eff0f3;
+    background: #909dc5;
     margin-bottom: 5rem;
 }
 
 nav {
     height: 5rem;
-    border-bottom: 1px solid gray;
+    border-bottom: 1px solid white;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -38,12 +38,14 @@ nav {
 }
 
 .mealWrapper {
-    border-top: 1px solid gray;
+    border-top: 1px solid white;
     padding-top: 3rem;
     display: flex;
     flex-wrap: wrap;
     gap: 4rem;
-    justify-content: space-around;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
 .meal-card {
@@ -57,12 +59,12 @@ nav {
   border-radius: 10%;
   opacity: 0;
   width: 312px;
-  height: 350px;
+  height: 391px;
   position: absolute;
   transition: 0.6s ease-in-out;
   border: 0px solid gray;
-  left: 8px;
-  top: 8px;
+  left: 0px;
+  top: 0px;
   z-index: -1;
   overflow: auto;
 }
@@ -80,6 +82,7 @@ nav {
     background-color: white;
     overflow: hidden;
     margin: 0;
+    margin-top: 2.5rem;
 }
 
 .meal-info img {
@@ -116,13 +119,17 @@ nav {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    min-height: 120px;
 }
 
 .food-name {
     font-weight: bold;
-    text-transform: uppercase;
-    text-decoration: underline;
+    text-transform: capitalize;
     text-align: center;
+    border-bottom: 1px solid black;
+    border-top: 1px solid black;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
 }
 
 .food-macros {
@@ -157,4 +164,38 @@ nav {
 .stats {
     display: flex;
     gap: 0.5rem;
+}
+
+input {
+    border: none;
+    border-radius: 1rem;
+    padding: 0.5rem 0.5rem;
+}
+
+button {
+    border: none;
+    border-radius: 1rem;
+    padding: 0.5rem 0.5rem;
+    color: black;
+}
+
+button:hover {
+    opacity: 0.75;
+}
+
+.outsideDiv h1, .outsideDiv h2{
+    text-align: center;
+    color: white;
+}
+
+.outsideDiv h1 {
+    margin-bottom: 0;
+}
+
+.outsideDiv h2 {
+    margin-top: 0;
+}
+
+.ingredients h2, .instructions h2{
+    color: black;
 }

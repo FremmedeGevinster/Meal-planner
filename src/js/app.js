@@ -82,26 +82,26 @@ function makeMealCard() {
     return outsideDiv;
 }
 
-function generateCalories(mealCard, calorieObject) {
+function generateCalories(mealCard, calorieObject, numberOfTimes) {
     let calories = calorieObject.calories.split("k")[0];
     let protein = calorieObject.protein.split("g")[0];
     let carbs = calorieObject.carbs.split("g")[0];
     let fat = calorieObject.fat.split("g")[0];
 
     mealCard.querySelector(".food-macros").innerHTML =  calories + " kcal : " + protein + "P " + carbs + "C " + fat + "F";
-    increaseMacroCount(calories, protein, carbs, fat);
+    increaseMacroCount(calories, protein, carbs, fat, numberOfTimes);
 }
 
-function increaseMacroCount(calories, protein, carbs, fat) {
+function increaseMacroCount(calories, protein, carbs, fat, numberOfTimes) {
     let prevKcal = Number(kcalSelector.innerHTML.split(" ")[0]);
     let prevProtein = Number(proteinSelector.innerHTML.split("P")[0]);
     let prevCarb = Number(carbsSelector.innerHTML.split("C")[0]);
     let prevFat = Number(fatSelector.innerHTML.split("F")[0]);
 
-    kcalSelector.innerHTML = `${prevKcal + Number(calories)} kcal`;
-    proteinSelector.innerHTML = `${prevProtein + Number(protein)}P`;
-    carbsSelector.innerHTML = `${prevCarb + Number(carbs)}C`;
-    fatSelector.innerHTML = `${prevFat + Number(fat)}F`;
+    kcalSelector.innerHTML = `${prevKcal + Number(calories) * numberOfTimes} kcal`;
+    proteinSelector.innerHTML = `${prevProtein + Number(protein) * numberOfTimes}P`;
+    carbsSelector.innerHTML = `${prevCarb + Number(carbs) * numberOfTimes}C`;
+    fatSelector.innerHTML = `${prevFat + Number(fat) * numberOfTimes}F`;
 }
 
 function generateTitleImg(mealCard, title, imageSrc) {
@@ -117,7 +117,7 @@ function generateIngredients(mealCard, ingredients) {
         let p = document.createElement("p");
         if (metric) {
             let old = ingredientObject.original.split(" ");
-            let newSentence = Math.floor(ingredientObject.measures.metric.amount) + " " + ingredientObject.measures.metric.unitShort + " " +  ingredientObject.originalName;
+            let newSentence = (ingredientObject.measures.metric.amount).toFixed(1) + " " + ingredientObject.measures.metric.unitShort + " " +  ingredientObject.originalName;
             p.innerHTML = newSentence;
         } else {
             p.innerHTML = ingredientObject.original;
@@ -150,9 +150,9 @@ function generateInstructions(mealCard, instructions, elem) {
 
 }
 
-function displayMeal(MealTotal, nutritionItem) {
+function displayMeal(MealTotal, nutritionItem, numberOfTimes) {
     const newMealCard = makeMealCard();
-    //generateCalories(newMealCard, nutritionItem);
+    generateCalories(newMealCard, nutritionItem, numberOfTimes);
     generateTitleImg(newMealCard, MealTotal.title, MealTotal.image);
     generateIngredients(newMealCard, MealTotal.extendedIngredients);
     generateInstructions(newMealCard, MealTotal.analyzedInstructions, MealTotal);
@@ -176,9 +176,14 @@ save.addEventListener("click", function() {
 });
 
 async function generateMealFromCalories(calories, typeOfDish) {
-    let minCal; let maxCal;
+    let minCal; let maxCal; let addPortion = 0;
     if (Number(calories) > 1200) {
-        // Divide by 2: do something
+        let number = Math.round((calories/1200)*2) / 2;
+        console.log(number);
+        addPortion = number;
+        calories = calories / number;
+        minCal = Number(calories - 50);
+        maxCal = Number(calories + 50);
     } else {
         minCal = Number(calories - 50);
         maxCal = Number(calories + 50);
@@ -226,7 +231,13 @@ async function generateMealFromCalories(calories, typeOfDish) {
     console.log(TOT);
     let nut = await getNutrition(firstID);
 
-    displayMeal(TOT, nut);
+    
+    if (addPortion > 0) {
+        displayMeal(TOT, nut, addPortion);
+        addYPortionsToMealNrX((addPortion - 1), mealWrapper.children.length);
+    } else {
+        displayMeal(TOT, nut, 1);
+    }
 }
 
 async function getNutrition(id) {
@@ -2382,9 +2393,9 @@ const obj3 = {
     "originalId": null
 }
 
-displayMeal(obj1);
-displayMeal(obj2);
-displayMeal(obj3);
+// displayMeal(obj1);
+// displayMeal(obj2);
+// displayMeal(obj3);
 
 //generateMealFromCalories(1600, "main course");
 
@@ -2393,3 +2404,15 @@ function addPortionToMealNrX(NrX) {
     const newSentence = `${Number(item[0]) + 1} ${item[1]} ${item[2]} ${item[3]}`;
     mealWrapper.children[NrX-1].childNodes[1].innerHTML = newSentence;
 }
+
+function addYPortionsToMealNrX(Y, NrX) {
+    const item = mealWrapper.children[NrX-1].childNodes[1].innerHTML.split(" ");
+    const newSentence = `${Number(item[0]) + Y} ${item[1]} ${item[2]} ${item[3]}`;
+    mealWrapper.children[NrX-1].childNodes[1].innerHTML = newSentence;
+}
+
+//generateMealFromCalories(2000, "main course");
+
+//generateMealFromCalories(4000, "main course");
+
+//generateMealFromCalories(12000, "main course");

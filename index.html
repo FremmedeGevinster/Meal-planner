@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal planner</title>
     <link rel="stylesheet" href="./src/styles/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
 </head>
 <body>
     
@@ -20,13 +22,16 @@
             <div class="statDiv">
                 <input type="text" placeholder="calorie goal" id="calorieGoal">
                 <input type="text" placeholder="number of meals" value="" id="numberMeals">
-                <input type="text" placeholder="allergies">
-                <input type="text" placeholder="diet restriction">
+                <input type="text" placeholder="allergies" id="allergy">
+                <input type="text" placeholder="diet restriction" id="restriction">
             </div>
             <button id="save">Submit</button>
         </section>
 
         <section class="statWrapper midWrap totalStats">
+            <div class="container">
+                <canvas id="pie-chart"></canvas>
+            </div>
             <div class="stats" id="stats">
                 <div class="kcal">0 kcal</div>
                 <div class="protein">0P</div>
@@ -37,78 +42,7 @@
         
         <section class="mealWrapper midWrap">
             
-            <!-- <div class="meal-card">
-                <div class="meal-info">
-                    <img src="https://spoonacular.com/recipeImages/1075162-556x370.jpg" alt="">
-                    <div class="food-info">
-                        <div class="food-name">Beef Ragu</div>
-                        <p class="food-macros">758 calores: 55P 50C 35F</p>
-                    </div>
-                    
-                </div>
-                <div class="meal-popup">
-                    <div>
-                        <div class="ingredients">
-                            <h2>INGREDIENTS: </h2>
-                            <p>- 3 tbsp olive oil</p>
-                            <p>- 4 lb chuck roast cut into 2 inch pieces</p>
-                            <p>- 1/2 tsp salt or to taste
-                            </p>
-                            <p>- 1/4 tsp pepper or to taste
-                            </p>
-                            <p>- 1 large onion chopped
-                            </p>
-                            <p>- 2 celery stalks chopped</p>
-                            <p>- 1 large carrot chopped
-                            </p>
-                            <p>- 1 tbsp Italian seasoning
-                            </p>
-                            <p>- 5 cloves garlic minced</p>
-                            <p>- 1 tbsp fresh rosemary chopped
-                            </p>
-                            <p>- 1 tbsp fresh sage leaves chopped
-                            </p>
-                            <p>- 3 tbsp tomato paste
-                            </p>
-                            <p>- 1 cup red wine
-                            </p>
-                            <p>- 2 cups beef broth
-                            </p>
-                            <p>- 28 oz crushed tomatoes
-                            </p>
-                            <p>- 1 piece Parmesan cheese rind optional
-                            </p>
-                            <p>- 1/4 cup fresh parsley chopped
-                            </p>
-                            <p>- 16 oz Fettuccine dry
-                            </p>
-                            <p>- Parmesan cheese shredded</p>
-                        </div>
-                        <div class="instructions">
-                            <h2>INSTRUCTIONS: </h2>
-                            <p>- Preheat your oven to 350 F degrees.</p>
-                            <p>                    - In a oven-proof Dutch oven such as a braiser, heat 2 tbsp of the olive oil over medium heat. When the oil is sizzling hot, add the beef and brown on all sides, about 5 minutes. Season the beef with salt and pepper to taste. Work in batches if your Dutch oven is not big enough to fit all the meat.
-                            </p>
-                            <p>                    - Remove the meat from the Dutch oven and add the remaining 1 tbsp of olive oil. 
-                            </p>
-                            <p>                    - Add the onion, celery, carrots, Italian seasoning and stir. Cook for about 2 to 3 minutes until the onion softens and becomes translucent, and the veggies soften.
-                            </p>
-                            <p>                    - Add the meat back to the Dutch oven, cover with a lid and place in the oven. Cook for 3 hours with the lid on.
-                            </p>
-                            <p>                    - 20 minutes before the 3 hours are up, cook the fettuccine according to the package instructions. Keep the pasta water.
-                            </p>
-                            <p>                    - Transfer the meat from the Dutch oven to a bowl and shred with two forks. The meat should shred easily after being cooked for so long. Remove cheese rind from the Dutch oven and discard.
-                            </p>
-                            <p>                    - Add the shredded beef back to the Dutch oven and stir. If the sauce is too thick add some of the pasta water to thin out the sauce a bit. Garnish the sauce with fresh parsley.
-                            </p>
-                            <p> - Serve over fettuccine with Parmesan cheese.</p>
-                        </div>
-                        
-                    </div>
-                </div>  
-            </div>
-
-
+            <!-- 
             <div class="meal-card">
                 <div class="meal-info">
                     <img src="" alt="">
@@ -141,7 +75,6 @@
         
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.3/dist/Chart.min.js"></script>
     <script src="./src/js/app.js"></script>
 </body>
 </html>
@@ -153,13 +86,10 @@
 
 <!--  
     COMING SOON:
-        - Automatically fetch nutrition
-        - 1000-10000 calorie range.
         - Option of allergies
         - Option for food restrictions
         - Chart to show % macros
         - Add Error checks for ALL inputs!
-
     BIG CHANGES:
         - Weight tracker
         - Clean design

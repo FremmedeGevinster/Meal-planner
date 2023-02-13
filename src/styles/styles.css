@@ -199,3 +199,7 @@ button:hover {
 .ingredients h2, .instructions h2{
     color: black;
 }
+
+.container {
+    width: 100px;
+}

@@ -1,11 +1,14 @@
+import { generateMealFromCalories, savedArrayCalories, savedArrayMealType} from "./api.js";
+import { updateChart } from "./chart.js";
 let metric = true; //   True for metric units || False for american units
 let kcalSelector = document.querySelector(".kcal");
 let proteinSelector = document.querySelector(".protein");
 let carbsSelector = document.querySelector(".carbs");
 let fatSelector = document.querySelector(".fat");
 let mealWrapper = document.querySelector(".mealWrapper");
+let renewButton = document.getElementById("renewButton");
+let renewInput = document.getElementById("renewInput");
 let mealcounter = 1;
-
 
 function makeMealCard() { // Generates the layout of the Meal Card
     let outsideDiv = document.createElement("div");
@@ -111,7 +114,6 @@ function generateIngredients(mealCard, ingredients) { // Add ingredients to the 
         let li = document.createElement("li");
         let p = document.createElement("p");
         if (metric) {
-            let old = ingredientObject.original.split(" ");
             let newSentence = (ingredientObject.measures.metric.amount).toFixed(1) + " " + ingredientObject.measures.metric.unitShort + " " +  ingredientObject.originalName;
             p.innerHTML = newSentence;
         } else {
@@ -145,7 +147,8 @@ function generateInstructions(mealCard, instructions, elem) { // Add instruction
 
 }
 
-export function displayMeal(MealTotal, nutritionItem, numberOfTimes) { // Displays everything on the DOM;
+export function displayMeal(MealTotal, nutritionItem, numberOfTimes, place) { // Displays everything on the DOM;
+
     const newMealCard = makeMealCard();
     generateCalories(newMealCard, nutritionItem, numberOfTimes);
     generateTitleImg(newMealCard, MealTotal.title, MealTotal.image);
@@ -154,5 +157,53 @@ export function displayMeal(MealTotal, nutritionItem, numberOfTimes) { // Displa
     newMealCard.querySelector(".mealNumber").innerHTML ="Meal " + mealcounter;
     mealcounter++
     newMealCard.querySelector(".portions").innerHTML = `1 of ${MealTotal.servings} portions`;
-    mealWrapper.appendChild(newMealCard);
+    if (place == 0) {
+        mealWrapper.appendChild(newMealCard);
+    } else {
+        mealWrapper.insertBefore(newMealCard,mealWrapper.children[place-1]);
+    }
+}
+
+function removeFromDom(elementNumber) { // Removes element from MealWrapper. Starts on 1.
+    const parent = mealWrapper;
+    const child = parent.children[elementNumber-1];
+    parent.removeChild(child);
+}
+
+function addToDom(element, number) { // Adds element to DOM under MealWrapper. Starts on 1.
+    const parent = mealWrapper;
+    parent.insertBefore(element, parent.children[number-1]);
+}
+
+async function renewMeal() {
+    if (renewInput.value == "" || renewInput.value <= 0) {
+        alert("Need meal number to renew");
+        return;
+    } else if (renewInput.value > mealWrapper.children.length) {
+        alert("No meal nr: " + renewInput.value);
+        renewInput.value = "";
+        return;
+    }else {
+        let number = renewInput.value;
+        await removeCalories(number);
+        await removeFromDom(number);
+        mealcounter = number;
+        await generateMealFromCalories(savedArrayCalories[number-1], savedArrayMealType[number-1],number);
+        updateChart();
+    }
+}
+
+renewButton.addEventListener("click", function() {
+    renewMeal();
+})
+
+function removeCalories(MealNr) {
+    MealNr = MealNr - 1;
+    let macroItem = mealWrapper.children[MealNr].children[2].querySelector(".food-macros").innerHTML.split(" ");
+    let calorie = macroItem[0];
+    let protein = macroItem[3].split("P")[0];
+    let carbs = macroItem[4].split("C")[0];
+    let fat = macroItem[5].split("F")[0];
+    let portions = mealWrapper.children[MealNr].children[1].innerHTML.split(" ")[0];
+    increaseMacroCount(-calorie, -protein, -carbs, -fat, portions);
 }

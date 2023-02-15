@@ -1,4 +1,4 @@
-import { generateMealFromCalories, getNutrition } from "./API.js";
+import { generateMealFromCalories } from "./api.js";
 import { generateChart } from "./chart.js";
 
 let mealWrapper = document.querySelector(".mealWrapper");
@@ -43,12 +43,14 @@ async function GenerateMealsFromInput() { // Algorithm to generate meals from th
             await generateMealFromCalories(calorie*0.40, "main course");
         }
     } else {
+        let counter = 3;
         await generateMealFromCalories(calorie*0.20, "breakfast");
         await generateMealFromCalories(calorie*0.25, "lunch");
         await generateMealFromCalories(calorie*0.25, "main course");
         let eachSnackCalorie = (calorie*0.3)/(mealAmount - 3);
         for (let i = 3; i < mealAmount; i++) {
             await generateMealFromCalories(eachSnackCalorie, "snack");
+            counter++;
         }
     }
     await generateChart();

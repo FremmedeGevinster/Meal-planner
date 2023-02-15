@@ -69,6 +69,14 @@ export function generateChart() {
 }
 
 export function updateChart() {
+    stopChart();
+    startChart();
+}
+
+export function stopChart() {
     chart.destroy();
+}
+
+export function startChart() {
     generateChart();
 }

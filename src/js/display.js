@@ -1,5 +1,5 @@
 import { generateMealFromCalories, savedArrayCalories, savedArrayMealType} from "./api.js";
-import { updateChart } from "./chart.js";
+import { stopChart, updateChart } from "./chart.js";
 let metric = true; //   True for metric units || False for american units
 let kcalSelector = document.querySelector(".kcal");
 let proteinSelector = document.querySelector(".protein");
@@ -164,7 +164,7 @@ export function displayMeal(MealTotal, nutritionItem, numberOfTimes, place) { //
     }
 }
 
-function removeFromDom(elementNumber) { // Removes element from MealWrapper. Starts on 1.
+export function removeFromDom(elementNumber) { // Removes element from MealWrapper. Starts on 1.
     const parent = mealWrapper;
     const child = parent.children[elementNumber-1];
     parent.removeChild(child);
@@ -206,4 +206,14 @@ function removeCalories(MealNr) {
     let fat = macroItem[5].split("F")[0];
     let portions = mealWrapper.children[MealNr].children[1].innerHTML.split(" ")[0];
     increaseMacroCount(-calorie, -protein, -carbs, -fat, portions);
+}
+
+export function removeAllInfo() {
+    stopChart();
+    let counter = mealWrapper.children.length;
+    for (let i = counter; i >= 1 ; i--) {
+        removeCalories(i);
+        removeFromDom(i);
+    }
+    mealcounter = 1;
 }

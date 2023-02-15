@@ -1,5 +1,6 @@
 import { generateMealFromCalories } from "./api.js";
 import { generateChart } from "./chart.js";
+import { removeAllInfo, removeFromDom } from "./display.js";
 
 let mealWrapper = document.querySelector(".mealWrapper");
 let calorieGoal = document.getElementById("calorieGoal");
@@ -7,9 +8,13 @@ let submitButton = document.getElementById("save");
 let numberMeals = document.getElementById("numberMeals");
 
 submitButton.addEventListener("click", function() { // Adds user input listener
+    if (submitButton.innerHTML != "Submit") {
+        console.log("BEFORE ALL INFO REMOVED");
+        removeAllInfo();
+    }
     let num = Number(calorieGoal.value);
-    if (calorieGoal.value < 500) {
-        alert("Input calories must be above 500");
+    if (calorieGoal.value < 500 || calorieGoal.value > 10000) {
+        alert("Input calories must be between 500 and 10000");
         calorieGoal.value = null;
     } else if (isNaN(num)) {
         alert("Not a number!");
@@ -19,6 +24,7 @@ submitButton.addEventListener("click", function() { // Adds user input listener
         numberMeals.value = null;
     } else {
         GenerateMealsFromInput();
+        submitButton.innerHTML = "Update";
     }
 });
 

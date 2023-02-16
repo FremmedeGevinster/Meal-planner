@@ -7,7 +7,7 @@ let mealWrapper = document.querySelector(".mealWrapper");
 export let savedArrayCalories = [];
 export let savedArrayMealType = [];
 
-export async function generateMealFromCalories(calories, typeOfDish, number=0) { // Makes a meal with a certain amount of calories
+export async function generateMealFromCalories(calories, typeOfDish, number=1) { // Makes a meal with a certain amount of calories
     let minCal; let maxCal; let addPortion = 0;
     savedArrayCalories.push(calories); 
     savedArrayMealType.push(typeOfDish);

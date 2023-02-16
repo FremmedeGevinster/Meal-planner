@@ -16,7 +16,7 @@
     flex-direction: column;
 }
 
-.outsideDiv h1, .outsideDiv h2{
+.mealNumber, .portions {
     text-align: left;
     color: white;
     max-width: 312px;
@@ -145,5 +145,48 @@
 
     .mealWrapper {
         max-width: 779.5px;
+    }
+}
+
+/* LOADING STUFF */
+
+.loadingMeal {
+    width: 312px;
+    height: 359px;
+    border-radius: 2rem;
+    background: var(--light-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loadingTextDiv {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.textDivHeader {
+    display: flex;
+    position: relative;
+}
+
+.textDivHeader a {
+    position: absolute;
+    left: 3.5rem;
+    top: 0.15rem;
+}
+
+.loadingMeal svg {
+    animation: 0.65s linear infinite rotate;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(360deg);
+    }
+    100% {
+        transform: rotate(0deg);
     }
 }

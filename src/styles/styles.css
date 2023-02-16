@@ -1,6 +1,10 @@
 * {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Open Sans", 'Courier New', Courier, monospace;
     box-sizing: border-box;
+}
+
+h1, h2, h3, p {
+    color: var(--white-color);
 }
 
 body {
@@ -8,17 +12,29 @@ body {
     padding: 0;
     box-sizing: border-box;
     line-height: 1.5;
-    background: #909dc5;
     margin-bottom: 5rem;
+    background: var(--dark-gray);
+    height: 100%;
+    min-height: 100vh;
 }
 
 nav {
     height: 5rem;
-    border-bottom: 1px solid white;
+    width: 100%;
+    background: var(--yellow-main);
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    padding-left: 0.5rem;
     align-items: center;
     font-size: 3rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    padding-right: 2.5rem;
+    font-weight: 550;
+    letter-spacing: 3px;
 }
 
 .mainWrapper {
@@ -28,178 +44,40 @@ nav {
     align-items: center;
 }
 
-.midWrap {
-    margin-bottom: 0.5rem !important;
-    margin-top: 0.5rem !important;
-    width: 70%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+.mainContentBig {
+    width: 100%;
 }
 
-.mealWrapper {
-    border-top: 1px solid white;
-    padding-top: 3rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4rem;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+#test {
+    width: 50px;
+    margin: 0 auto;
+    animation: 0.9s rotate infinite linear;
 }
 
-.meal-card {
-    position: relative;
-    z-index: 0;
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
-.meal-popup {
-  padding: 1rem 1rem;
-  display: inline-block;
-  border-radius: 10%;
-  opacity: 0;
-  width: 312px;
-  height: 391px;
-  position: absolute;
-  transition: 0.6s ease-in-out;
-  border: 0px solid gray;
-  left: 0px;
-  top: 0px;
-  z-index: -1;
-  overflow: auto;
+@media screen and (min-width: 1200px) {
+    .mainWrapper {
+        position: relative;
+    }
 }
 
-.meal-popup h2 {
-    text-align: center;
+@media screen and (max-width: 441px) {
+    nav a {
+        visibility: hidden;
+    }
 }
 
-.meal-info {
-    position: relative;
-    justify-content: center;
-    border-radius: 2rem;
-    width: 312px;
-    height: auto;
-    background-color: white;
-    overflow: hidden;
-    margin: 0;
-    margin-top: 2.5rem;
-}
-
-.meal-info img {
-    height: 231px;
-    width: 312px;
-    border-radius: 2rem;
-}
-
-.meal-info:hover + .meal-popup, .meal-popup:hover{
-    opacity: 1;
-    scale: 1.2;
-    background-color: white;
-    z-index: 2;
-    border: 2px solid gray;
-}
-
-.meal-popup p {
-    font-size: 0.75rem;
-    margin: 0.10rem 0;
-}
-
-.instructions {
-    line-height: 1.5;
-}
-
-.instructions p {
-    margin: 1rem 0;
-}
-
-.food-info {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+.mainContentBig {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 120px;
-}
-
-.food-name {
-    font-weight: bold;
-    text-transform: capitalize;
-    text-align: center;
-    border-bottom: 1px solid black;
-    border-top: 1px solid black;
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-}
-
-.food-macros {
-    font-weight: 500;
-}   
-
-.statWrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    flex-wrap: wrap;
-    gap: 2rem;
-}
-
-.statDiv {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    row-gap: 2rem;
-}
-
-.totalStats {
-    margin-top: 2.5rem !important;
-    display: flex;
-    max-height: 100px;
-}
-
-.choises {
-    margin-top: 2.5rem !important;
-}
-
-.stats {
-    display: flex;
-    gap: 0.5rem;
-}
-
-input {
-    border: none;
-    border-radius: 1rem;
-    padding: 0.5rem 0.5rem;
-}
-
-button {
-    border: none;
-    border-radius: 1rem;
-    padding: 0.5rem 0.5rem;
-    color: black;
-}
-
-button:hover {
-    opacity: 0.75;
-}
-
-.outsideDiv h1, .outsideDiv h2{
-    text-align: center;
-    color: white;
-}
-
-.outsideDiv h1 {
-    margin-bottom: 0;
-}
-
-.outsideDiv h2 {
-    margin-top: 0;
-}
-
-.ingredients h2, .instructions h2{
-    color: black;
-}
-
-.container {
-    width: 100px;
 }

@@ -1,6 +1,6 @@
 import { generateMealFromCalories } from "./api.js";
 import { generateChart } from "./chart.js";
-import { removeAllInfo, removeFromDom } from "./display.js";
+import { removeAllInfo } from "./display.js";
 
 let mealWrapper = document.querySelector(".mealWrapper");
 let calorieGoal = document.getElementById("calorieGoal");

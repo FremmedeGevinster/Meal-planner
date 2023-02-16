@@ -1,0 +1,72 @@
+input {
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 0.5rem;
+    height: 2.5rem;
+    box-shadow: var(--shadows);
+}
+
+input:focus, textarea:focus {
+    outline-color: var(--yellow-main);
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 0.5rem;
+    color: black;
+    height: 2.5rem;
+    min-width: 312px;
+    box-shadow: var(--shadows);
+}
+
+button:hover {
+    opacity: 0.75;
+}
+
+.inputDiv {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 2.5rem;
+    max-width: 312px;
+}
+
+.choises {
+    margin: 0 !important;
+    padding: 2.5rem 0 !important;
+    width: 100%;
+    background: var(--light-gray);    
+    display: flex;
+    justify-content: center;
+    box-shadow: var(--shadows);
+}
+
+.inputDiv h1 {
+    margin: 0;
+}
+
+#save {
+    background: var(--yellow-main);
+}
+
+@media screen and (min-width: 1200px) {
+    .choises {
+        position: absolute;
+        width: 344px;
+        left: 0;
+        height: 100%;
+        min-height: 100vh;
+    }
+
+    .inputDiv {
+        max-height: 536px;
+    }
+}
+
+#renewInput {
+    opacity: 0;
+}
+
+#renewButton {
+    opacity: 0;
+}

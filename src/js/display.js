@@ -1,5 +1,6 @@
 import { generateMealFromCalories, savedArrayCalories, savedArrayMealType} from "./api.js";
-import { stopChart, updateChart } from "./chart.js";
+import { stopChart, updateChart, startChart } from "./chart.js";
+import { item1, item1Nut, item2, item2Nut, item3, item3Nut, item4, item4Nut } from "./object.js";
 let metric = true; //   True for metric units || False for american units
 let kcalSelector = document.querySelector(".kcal");
 let proteinSelector = document.querySelector(".protein");
@@ -193,9 +194,9 @@ async function renewMeal() {
     }
 }
 
-renewButton.addEventListener("click", function() {
-    renewMeal();
-})
+// renewButton.addEventListener("click", function() {
+//     renewMeal();
+// })
 
 function removeCalories(MealNr) {
     MealNr = MealNr - 1;
@@ -217,3 +218,9 @@ export function removeAllInfo() {
     }
     mealcounter = 1;
 }
+
+displayMeal(item1, item1Nut,1);
+displayMeal(item2, item2Nut,1);
+displayMeal(item3, item3Nut,1);
+displayMeal(item4, item4Nut,1);
+startChart();

@@ -26,10 +26,23 @@
         <section class="choises">
             <div class="inputDiv">
                 <h1>Meal Planner</h1>
-                <input type="text" placeholder="calorie goal" id="calorieGoal">
-                <input type="text" placeholder="number of meals" value="" id="numberMeals">
-                <input type="text" placeholder="allergies" id="allergy">
-                <input type="text" placeholder="diet" id="restriction">
+                <div class="inputItem">
+                    <label for="calorieGoal">Total calories</label>
+                    <input type="text" id="calorieGoal">
+                </div>
+                <div class="inputItem">
+                    <label for="numberMeals">Number of meals</label>
+                    <input type="text" value="" id="numberMeals">
+                </div>
+                <div class="inputItem">
+                    <label for="allergy">Allergies</label>
+                    <input type="text" id="allergy">
+                </div>
+                <div class="inputItem">
+                    <label for="restriction">Diet</label>
+                    <input type="text" id="restriction">
+                </div>
+                
                 <!-- <input type="text" placeholder="meal to renew" id="renewInput">
                 <button id="renewButton">refresh meal</button> -->
                 <button id="save">Submit</button>

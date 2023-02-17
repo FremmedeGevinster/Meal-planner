@@ -49,7 +49,7 @@ export function generateChart() {
                         })
                         return context.chart.config.data.labels[item] +"\n" + (value/totalValue*100).toFixed(1) + "%";
                     },
-                    color: ["white"],
+                    color: ["black"],
                     font: {
                         size: 8,
                         weight: 700

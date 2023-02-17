@@ -91,9 +91,10 @@ export async function generateMealFromCalories(calories, typeOfDish, number=1) {
     console.log(totalMealInfo);
     console.log(nutritionOfMeal);
 
+    console.log("Portions for meal: " + Number(addPortion));
     if (addPortion > 0) {
         displayMeal(totalMealInfo, nutritionOfMeal, addPortion, number);
-        addYPortionsToMealNrX((addPortion - 1), mealWrapper.children.length);
+        addYPortionsToMealNrX((addPortion - 1), number);
     } else {
         displayMeal(totalMealInfo, nutritionOfMeal, 1, number);
     }

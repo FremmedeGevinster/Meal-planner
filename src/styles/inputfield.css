@@ -31,12 +31,12 @@ button:hover {
     max-width: 312px;
 }
 
-.inputItem {
+.inputItemWrapper {
     display: flex;
     flex-direction: column;
 }
 
-.inputItem label {
+label {
     color: var(--white-color);
 }
 
@@ -78,4 +78,116 @@ button:hover {
 
 #renewButton {
     opacity: 0;
+}
+
+/* DROPDOWN MENU STUFF */
+
+.dropdownWrapper {
+    width: 100%;
+    max-width: 344px;
+}
+
+.select {
+    width: 100%;
+    height: 40px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--border-radius);
+    background: white;
+    box-shadow: 0px 6px 5px 0px rgba(0,0,0,0.5);
+    overflow-x: auto;
+}
+
+.select:hover {
+    cursor: default;
+}
+
+.select svg {
+    transition: 0.5s;
+}
+
+.select.active svg {
+    transform: rotate(180deg);
+}
+
+.content {
+    position: relative;
+    margin-top: 0.75rem;
+    padding: 1rem 1rem 0rem 1rem;
+    background: white;
+    border-radius: var(--border-radius);
+    height: 0px;
+    display:none;
+    box-shadow: 0px 6px 5px 0px rgba(0,0,0,0.5);
+    overflow-y: auto;
+}
+
+.content.active {
+    display: block;
+    height: 170px;
+}
+
+.search {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    border-radius: var(--border-radius);
+}
+
+.search-icon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.delete:hover {
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+#solo-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.search input {
+    padding: 1rem 2rem;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius);
+    border: 1px solid lightgray;
+}
+
+.options {
+    padding: 0.25rem 1rem 0.5rem 1rem;
+}
+
+.options li {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 5px 5px;
+    border-radius: var(--border-radius);
+    background: white;
+    height: 40px;
+    width: 100%;
+}
+
+.options li:hover {
+    cursor: default;
+    background: rgb(242, 236, 236);
+}
+
+.sorry {
+    font-size: 0.75rem;
+    color: black !important;
 }

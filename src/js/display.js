@@ -198,10 +198,6 @@ async function renewMeal() {
     updateChart();
 }
 
-// renewButton.addEventListener("click", function() {
-//     renewMeal();
-// })
-
 function removeCalories(MealNr) {
     MealNr = MealNr - 1;
     let macroItem = mealWrapper.children[MealNr].children[2].querySelector(".food-macros").innerHTML.split(" ");
@@ -274,15 +270,15 @@ export function addLoadingMealDivs(numberOfMeals) {
     }
 }
 
- //addLoadingMealDivs(4);
+//  addLoadingMealDivs(4);
 
-    // setTimeout(() => {
-    //     displayMeal(item1, item1Nut,1, 1);
-    //     displayMeal(item2, item2Nut,1, 2);
-    //     displayMeal(item3, item3Nut,1, 3);
-    //     displayMeal(item4, item4Nut,1, 4);
-    //    startChart();
-    // }, 1000);
+//      setTimeout(() => {
+//          displayMeal(item1, item1Nut,1, 1);
+//          displayMeal(item2, item2Nut,1, 2);
+//          displayMeal(item3, item3Nut,1, 3);
+//          displayMeal(item4, item4Nut,1, 4);
+//         startChart();
+//      }, 1000);
 
 async function replaceMealNr(number, item) {
     document.querySelector(".mealWrapper").children[number-1].replaceWith(item);

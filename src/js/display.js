@@ -284,7 +284,13 @@ async function replaceMealNr(number, item) {
     document.querySelector(".mealWrapper").children[number-1].replaceWith(item);
 }   
 
+let isRunning = false;
+
 export async function refreshMeal() {
+    if(isRunning) {
+        return;
+    }
+    isRunning = true;
     for (let i = 0; i < mealWrapper.children.length; i++) {
         if (mealWrapper.children[i].firstChild.children[1] === this) {
             await removeCalories(Number(i+1));
@@ -294,6 +300,7 @@ export async function refreshMeal() {
             updateChart();
         }
     }
+    isRunning = false;
 }
 
 export function addError(number, message) {

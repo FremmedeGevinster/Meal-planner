@@ -295,3 +295,26 @@ export async function refreshMeal() {
         }
     }
 }
+
+export function addError(number, message) {
+    let item = document.querySelectorAll(".inputItemWrapper");
+    let newItem = item[number];
+    if (newItem.children.length < 3) {
+        let newText = document.createElement("p");
+        newText.innerHTML = `${message}`;
+        newText.classList.add("errorText");
+        newItem.appendChild(newText);
+    }
+    newItem.setAttribute("data-error", `${message}`);
+}
+
+export function removeError(number) {
+    try {
+        let item = document.querySelectorAll(".inputItemWrapper");
+        let newItem = item[number];
+        newItem.removeAttribute("data-error");
+        newItem.removeChild(newItem.children[2]);
+    } catch (error) {
+
+    }
+}

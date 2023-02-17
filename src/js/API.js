@@ -30,26 +30,22 @@ export async function generateMealFromCalories(calories, typeOfDish, number=1) {
         const split = typeOfDish.split(" ");
         typeOfDish = `${split[0]}${space}${split[1]}`
     }
-    let old = restrictions.value;
-    if (restrictions.value != "") {
-        if (restrictions.value.split(" ").length > 1) {
-            let split = restrictions.value.split(" ");
-            restrictions.value = `${split[0]}${space}${split[1]}`;
-        }
-    }
 
+    let allergySelector = document.getElementById("allergySelector");
+    let dietSelector = document.getElementById("dietSelector");
+   
     console.log("MIN: " + minCal + "\n" + "MAX: " + maxCal);
 
     let link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
 
-     if (restrictions.value != "") {
-        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + restrictions.value}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
-     } else if (allergy.value != "") {
-        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&intolerances=" + allergy.value}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
-     } else if (restrictions.value != "" && allergy.value != "") {
-        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + restrictions.value}${"&intolerances=" + allergy.value}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    if (dietSelector.innerHTML != "") {
+    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + dietSelector.innerHTML.toLowerCase()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    } else if (allergySelector.innerHTML != "") {
+    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
     }
-    restrictions.value = old;
+    if (dietSelector.innerHTML != "" && allergySelector.innerHTML != "") {
+        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + dietSelector.innerHTML.toLowerCase()}${"&intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    }
 
     const optionsSearch = {
         method: 'GET',

@@ -36,6 +36,20 @@ button:hover {
     flex-direction: column;
 }
 
+.inputItemWrapper[data-error] input {
+    border-color: #c92432 !important;
+    border: 3px solid;
+}
+
+.inputItemWrapper[data-error] input:focus {
+    outline: none;
+}
+
+.inputItemWrapper[data-error] .select {
+    border-color: #c92432 !important;
+    border: 3px solid;
+}
+
 label {
     color: var(--white-color);
 }
@@ -78,6 +92,11 @@ label {
 
 #renewButton {
     opacity: 0;
+}
+
+.errorText {
+    margin: 0;
+    color: #c92432;
 }
 
 /* DROPDOWN MENU STUFF */

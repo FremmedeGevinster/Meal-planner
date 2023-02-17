@@ -1,28 +1,36 @@
 import { generateMealFromCalories } from "./api.js";
 import { generateChart } from "./chart.js";
-import { removeAllInfo, addLoadingMealDivs } from "./display.js";
+import { removeAllInfo, addLoadingMealDivs, addError, removeError } from "./display.js";
 
 let mealWrapper = document.querySelector(".mealWrapper");
 let calorieGoal = document.getElementById("calorieGoal");
 let submitButton = document.getElementById("save");
-let numberMeals = document.getElementById("numberMeals");
+let numberMeals = document.getElementById("totalMeals");
 
 submitButton.addEventListener("click", function() { // Adds user input listener
-    if (submitButton.innerHTML != "Submit") {
-        console.log("BEFORE ALL INFO REMOVED");
-        removeAllInfo();
-    }
+    let presentError = false;
+    removeError(0);
+    removeError(1);
     let num = Number(calorieGoal.value);
     if (calorieGoal.value < 500 || calorieGoal.value > 10000) {
-        alert("Input calories must be between 500 and 10000");
+        addError(0, "Add calores between 500 and 10000");
         calorieGoal.value = null;
-    } else if (isNaN(num)) {
-        alert("Not a number!");
+        presentError = true;
+    }
+    if (isNaN(num)) {
+        addError(0, "Add a number");
         calorieGoal.value = null;
-    } else if (numberMeals.value > 7 || numberMeals.value <= 0) {
-        alert("Number of meals must be between 1 and 7");
+        presentError = true;
+    }
+    if (numberMeals.innerHTML == "") {
+        addError(1, "Add meal count");
         numberMeals.value = null;
-    } else {
+        presentError = true;
+    } 
+    if (submitButton.innerHTML != "Submit" && !presentError) {
+        removeAllInfo();
+    }
+    if (!presentError) {
         GenerateMealsFromInput();
         submitButton.innerHTML = "Update";
     }
@@ -36,7 +44,7 @@ export function addYPortionsToMealNrX(Y, NrX) { // Add a certain amount of porti
 
 async function GenerateMealsFromInput() { // Algorithm to generate meals from the user input
     let calorie = calorieGoal.value;
-    let mealAmount = numberMeals.value;
+    let mealAmount = numberMeals.innerHTML;
     addLoadingMealDivs(mealAmount);
     if (mealAmount <= 3) {
         if (mealAmount == 1) {

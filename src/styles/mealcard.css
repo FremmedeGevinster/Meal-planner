@@ -178,6 +178,10 @@
     top: 0.15rem;
 }
 
+.textDivHeader a:hover {
+    cursor: pointer;
+}
+
 .loadingMeal svg {
     animation: 0.65s linear infinite rotate;
 }

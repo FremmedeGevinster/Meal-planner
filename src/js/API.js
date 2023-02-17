@@ -1,16 +1,21 @@
 import { addYPortionsToMealNrX } from "./app.js";
 import { displayMeal } from "./display.js";
 
-let allergy = document.getElementById("allergy");
-let restrictions = document.getElementById("restriction");  
-let mealWrapper = document.querySelector(".mealWrapper");
 export let savedArrayCalories = [];
 export let savedArrayMealType = [];
+
+export function resetSavedArrays() {
+    savedArrayCalories = [];
+    savedArrayMealType = [];
+}
 
 export async function generateMealFromCalories(calories, typeOfDish, number=1) { // Makes a meal with a certain amount of calories
     let minCal; let maxCal; let addPortion = 0;
     savedArrayCalories.push(calories); 
     savedArrayMealType.push(typeOfDish);
+    console.log("CALORIES: " + calories);
+    console.log("CALORIE ARRAY: " + savedArrayCalories);
+    
     if (Number(calories) > 1200) { // If portionsize is bigger than 1200, get random recipe from range (500, 900), and increase portion size accordingly.
         let randomNum = Math.floor(Math.random()*5)*100 + 500;
         console.log(calories/randomNum);
@@ -24,7 +29,6 @@ export async function generateMealFromCalories(calories, typeOfDish, number=1) {
         maxCal = Number(calories)+50;
     }
     const space = "%20";
-    const comma = "%2C";
 
     if (typeOfDish.split(" ").length > 1) {
         const split = typeOfDish.split(" ");

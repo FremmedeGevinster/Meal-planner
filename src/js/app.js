@@ -1,4 +1,4 @@
-import { generateMealFromCalories } from "./api.js";
+import { generateMealFromCalories, resetSavedArrays } from "./api.js";
 import { generateChart } from "./chart.js";
 import { removeAllInfo, addLoadingMealDivs, addError, removeError } from "./display.js";
 
@@ -29,6 +29,7 @@ submitButton.addEventListener("click", function() { // Adds user input listener
     } 
     if (submitButton.innerHTML != "Submit" && !presentError) {
         removeAllInfo();
+        resetSavedArrays();
     }
     if (!presentError) {
         GenerateMealsFromInput();

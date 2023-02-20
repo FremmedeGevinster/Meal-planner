@@ -61,10 +61,15 @@
     border-top: 1px solid var(--white-color);
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
+    max-width: 80%;
+    max-height: 58px;
+    overflow: auto;
+    font-size: 1.15rem;
 }
 
 .food-macros {
     font-weight: 500;
+    font-size: 1.25rem;
 }   
 
 .meal-popup {
@@ -102,23 +107,42 @@
 .instructions {
     line-height: 1.5;
     color: var(--white-color);
+    text-align: left;
 }
 
 .instructions p {
     margin: 1rem 0;
     color: var(--white-color);
+    font-size: 1.25rem;
+}
+
+.instructions ol {
+    padding-left: 25px;
+    max-width: 90%;
 }
 
 .ingredients h2, .instructions h2{
     color: var(--white-color);
+    font-size: 1.75rem;
 }
 
 .ingredients ul li {
     color: var(--white-color);
 }
 
+.ingredients ul li p {
+    font-size: 1.25rem;
+}
+
 .ingredients ul {
     padding-left: 1.75rem;
+    max-width: 95%;
+}
+
+.portions {
+    color: var(--gray-text);
+    letter-spacing: 2.5px;
+    font-size: 1.25rem;
 }
 
 @media screen and (max-width: 767px){

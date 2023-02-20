@@ -17,7 +17,7 @@
     color: var(--white-color);
     position: absolute;
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     text-shadow: var(--shadows-text);
 }
 
@@ -41,7 +41,7 @@
         position: absolute;
         left: 235px;
         padding-right: 2.5rem;
-        font-size: 1.30rem;
+        font-size: 1.70rem;
     }
 
     .container {
@@ -68,7 +68,7 @@
         flex-direction: column;
         padding-top: 1rem;
         position: inherit;
-        font-size: 1rem;
+        font-size: 1.4rem;
         justify-content: center;
         align-items: center;
     }

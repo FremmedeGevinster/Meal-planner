@@ -2,6 +2,7 @@
     --yellow-main: #FFC20D;
     --light-gray: #282828;
     --dark-gray: #212121;
+    --gray-text: rgba(255, 255, 255, 0.7);
     --shadows: 0px 6px 5px 0px rgba(0, 0, 0, 0.5);
     --shadows-text: 2px 2px 4px #000000;
     --white-color: #ffffff;

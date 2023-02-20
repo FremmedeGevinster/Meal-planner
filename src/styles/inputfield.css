@@ -31,9 +31,23 @@ button:hover {
     max-width: 312px;
 }
 
+.inputDiv h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.inputDiv label {
+    font-size: 1.75rem;
+}
+
 .inputItemWrapper {
     display: flex;
     flex-direction: column;
+}
+
+.inputItemWrapper input {
+    font-size: 1.5rem;
 }
 
 .inputItemWrapper[data-error] input {
@@ -64,12 +78,14 @@ label {
     box-shadow: var(--shadows);
 }
 
-.inputDiv h1 {
-    margin: 0;
-}
-
 #save {
     background: var(--yellow-main);
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
 
 @media screen and (min-width: 1200px) {
@@ -117,6 +133,10 @@ label {
     background: white;
     box-shadow: 0px 6px 5px 0px rgba(0,0,0,0.5);
     overflow-x: auto;
+}
+
+.selectText {
+    font-size: 1.5rem;
 }
 
 .select:hover {

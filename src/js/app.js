@@ -43,31 +43,39 @@ export function addYPortionsToMealNrX(Y, NrX) { // Add a certain amount of porti
     mealWrapper.children[NrX-1].childNodes[1].innerHTML = newSentence;
 }
 
+let isRunning = false;
 async function GenerateMealsFromInput() { // Algorithm to generate meals from the user input
-    let calorie = calorieGoal.value;
-    let mealAmount = numberMeals.innerHTML;
-    addLoadingMealDivs(mealAmount);
-    if (mealAmount <= 3) {
-        if (mealAmount == 1) {
-            await generateMealFromCalories(calorie, "main course", 1);
-        } else if (mealAmount == 2) {
-            await generateMealFromCalories(calorie*0.4, "lunch", 1);
-            await generateMealFromCalories(calorie*0.6, "main course", 2);
+    if (!isRunning) {
+        isRunning = true;
+        let calorie = calorieGoal.value;
+        let mealAmount = numberMeals.innerHTML;
+        addLoadingMealDivs(mealAmount);
+        if (mealAmount <= 3) {
+            if (mealAmount == 1) {
+                await generateMealFromCalories(calorie, "main course", 1);
+            } else if (mealAmount == 2) {
+                await generateMealFromCalories(calorie*0.4, "lunch", 1);
+                await generateMealFromCalories(calorie*0.6, "main course", 2);
+            } else {
+                await generateMealFromCalories(calorie*0.25, "breakfast",1);
+                await generateMealFromCalories(calorie*0.35, "lunch",2);
+                await generateMealFromCalories(calorie*0.40, "main course",3);
+            }
         } else {
-            await generateMealFromCalories(calorie*0.25, "breakfast",1);
-            await generateMealFromCalories(calorie*0.35, "lunch",2);
-            await generateMealFromCalories(calorie*0.40, "main course",3);
+            let counter = 4;
+            await generateMealFromCalories(calorie*0.20, "breakfast",1);
+            await generateMealFromCalories(calorie*0.25, "lunch",2);
+            await generateMealFromCalories(calorie*0.25, "main course",3);
+            let eachSnackCalorie = (calorie*0.3)/(mealAmount - 3);
+            for (let i = 3; i < mealAmount; i++) {
+                await generateMealFromCalories(eachSnackCalorie, "snack",counter);
+                counter++;
+            }
         }
+        await generateChart();
+        isRunning = false;
     } else {
-        let counter = 4;
-        await generateMealFromCalories(calorie*0.20, "breakfast",1);
-        await generateMealFromCalories(calorie*0.25, "lunch",2);
-        await generateMealFromCalories(calorie*0.25, "main course",3);
-        let eachSnackCalorie = (calorie*0.3)/(mealAmount - 3);
-        for (let i = 3; i < mealAmount; i++) {
-            await generateMealFromCalories(eachSnackCalorie, "snack",counter);
-            counter++;
-        }
+
     }
-    await generateChart();
+    
 }

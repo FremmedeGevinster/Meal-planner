@@ -1,6 +1,8 @@
 const weightInput = document.getElementById("weightInput");
 const dateInput = document.getElementById("dateInput");
 const updateButton = document.getElementById("updateButton");
+const removeInput = document.getElementById("removeInput");
+const removeButton = document.getElementById("removeButton");
 
 const ctx = document.getElementById("myChart");
 
@@ -77,12 +79,11 @@ function addWeight(chart, weight, date=0) {
 
 function removeWeight(chart, date) {
     const oldDate = chart.data.datasets[0].data;
-    console.log(oldDate);
     const index = oldDate.findIndex(dateItem => {
         return dateItem.x == date;
     });
     if (index == -1) {
-        
+        console.log("Found no item to remove");
     } else {
         oldDate.splice(index,1);
         chart.data.datasets[0].data = oldDate;
@@ -108,13 +109,57 @@ updateButton.addEventListener("click", function() {
     addWeight(myChart, weight, date);
 });
 
+removeButton.addEventListener("click", function() {
+    const dataToRemove = removeInput.value;
+    removeWeight(myChart,dataToRemove);
+    removeInput.value = "";
+});
+
+dateInput.addEventListener("keyup", function() {
+    if (dateInput.value.length == 4 || dateInput.value.length == 7) {
+        dateInput.value += "-";
+    }
+});
+
+removeInput.addEventListener("keyup", function() {
+    if (removeInput.value.length == 4 || removeInput.value.length == 7) {
+        removeInput.value += "-";
+    }
+});
+
 function loadLocalFiles() {
     const fetchedData = JSON.parse(localStorage.getItem("DataArray"));
     myChart.data.datasets[0].data = fetchedData;
     myChart.update();
 }
 
+function loadFromPastNumberDays(number) {
+    const fetchedData = JSON.parse(localStorage.getItem("DataArray"));
+    myChart.data.datasets[0].data = fetchXLatestData(number);
+    myChart.update();
+}
 
+function updateWeight() {
+    let text = document.querySelector(".displayWeight");
+    let fetchedData = JSON.parse(localStorage.getItem("DataArray"));
+    let latestWeight = fetchedData[fetchedData.length-1].y;
+    text.innerHTML = `${latestWeight} KG`;
+}
+
+updateWeight();
+
+function fetchXLatestData(number) { // Returns an array of objects from the past "number" days. Fetches from local storage
+    let fetchedData = JSON.parse(localStorage.getItem("DataArray"));
+    if (number > fetchedData.length) {
+        console.log("Not enough data saved to display: " + number + " weight points");
+        return;
+    }
+    const arr = []
+    for (let i = fetchedData.length - 1; i > fetchedData.length - 1 - number; i--) {
+        arr.push(fetchedData[i]);
+    }
+    return arr;
+}
 
 function compareDates(date1, date2) { // If date1 is LESS or EQUAL than date2: return true
     const date1Split = date1.split("-");

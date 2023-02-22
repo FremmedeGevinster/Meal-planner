@@ -7,6 +7,7 @@
     <title>Weight Tracker</title>
     <link rel="stylesheet" href="../styles/variables.css">
     <link rel="stylesheet" href="../styles/weight/navbar.css">
+    <link rel="stylesheet" href="../styles/weight/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,15 +20,27 @@
         </div>
     </nav>
 
-    <div class="inputs">
-        <input type="text" placeholder="weight" id="weightInput">
-        <input type="text" placeholder="date" id="dateInput">
-        <button id="updateButton">Update</button>
-    </div>
-    <div class="chartWrapper" style="background-color: #282828;">
-        <canvas id="myChart"></canvas>
-    </div>
+    <div class="mainWrapper">
 
+        <div class="yourWeight">
+            <div class="yourWeightContent">
+                <div class="circle">
+                    <h1 class="displayWeight">60.2 KG</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="inputs">
+            <input type="text" placeholder="weight" id="weightInput">
+            <input type="text" placeholder="date" id="dateInput">
+            <button id="updateButton">Update</button>
+            <input type="text" placeholder="date to remove" id="removeInput">
+            <button id="removeButton">Remove</button>
+        </div>
+        <div class="chartWrapper" style="background-color: #282828;">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
     <script src="../js/weight/chart.js"></script>

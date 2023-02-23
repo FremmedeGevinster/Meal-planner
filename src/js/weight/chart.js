@@ -7,7 +7,6 @@ const removeButton = document.getElementById("removeButton");
 const ctx = document.getElementById("myChart");
 
 // SETUP:
-const labels = ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5"];
 const data = {
 
   datasets: [{
@@ -66,6 +65,7 @@ function addWeight(chart, weight, date=0) {
     if (dateExists) {
         return;
     } else {
+        weight = Number(weight).toFixed(1);
         const value = weight;
         const obj = {
             x: dateString, y: value
@@ -75,6 +75,7 @@ function addWeight(chart, weight, date=0) {
         chart.data.datasets[0].data = newDate;
     }
     saveChartData();
+    updateWeight();
 }
 
 function removeWeight(chart, date) {
@@ -89,6 +90,7 @@ function removeWeight(chart, date) {
         chart.data.datasets[0].data = oldDate;
         saveChartData();
     } 
+    updateWeight();
 }
 
 function saveChartData() {
@@ -202,23 +204,35 @@ function insertionSortDatesArray(arr) { // Sorts an array of date/weight object 
     return arr;
 }
 
-const obj = [
-    {
-        "x": "2023-02-21",
-        "y": "59"
-    },
-    {
-        "x": "2023-02-22",
-        "y": "59.3"
-    },
-    {
-        "x": "2023-02-01",
-        "y": "58"
-    },
-    {
-        "x": "2023-02-25",
-        "y": "60"
-    },
-];
-//const result = insertionSortDatesArray(obj);
-//console.log(result);
+function createDisplayPreviousElement(date, weight, change) {
+    let mainWrapper = document.querySelector(".mainWrapper");
+
+    let div = document.createElement("div");
+    div.classList.add("displayPrevious");
+    let innerDiv = document.createElement("div");
+    innerDiv.classList.add("display");
+    let first = document.createElement("h2");
+    first.innerHTML = `${date}`;
+    let second = document.createElement("h2");
+    second.innerHTML = `${weight}`;
+    let third = document.createElement("h2");
+    third.innerHTML = `${change}`;
+    innerDiv.appendChild(first); innerDiv.appendChild(second); innerDiv.appendChild(third);
+    div.appendChild(innerDiv);
+    mainWrapper.appendChild(div);
+}
+
+function addNumberPreviousElements(number) {
+    let fetchedData = JSON.parse(localStorage.getItem("DataArray"));
+    if (fetchedData.length >= number) {
+        for (let i = fetchedData.length-1; i >= (fetchedData.length - number); i--) {
+            let num = Number(fetchedData[i].y - fetchedData[i-1].y).toFixed(1);
+            if (num > 0) {
+                num = "+" + num;
+            }
+            createDisplayPreviousElement(fetchedData[i].x, fetchedData[i].y, num);
+        }
+    }
+}
+
+addNumberPreviousElements(5);

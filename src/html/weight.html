@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weight Tracker</title>
     <link rel="stylesheet" href="../styles/variables.css">
-    <link rel="stylesheet" href="../styles/weight/navbar.css">
+    <link rel="stylesheet" href="../styles/navbar.css">
     <link rel="stylesheet" href="../styles/weight/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,14 @@
 </head>
 <body>
     <nav>
-        <div>
+        <div class="links">
             <a href="../../index.html">HOME</a>
             <a href="">WEIGHT</a>
+        </div>
+        <div class="hamburger">
+            <span class="hamburgerItem"></span>
+            <span class="hamburgerItem"></span>
+            <span class="hamburgerItem"></span>
         </div>
     </nav>
 
@@ -41,6 +46,7 @@
             <canvas id="myChart"></canvas>
         </div>
     </div>
+    <script src="../js/navbar.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
     <script src="../js/weight/chart.js"></script>

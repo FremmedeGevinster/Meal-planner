@@ -100,11 +100,11 @@ function generateCalories(mealCard, calorieObject, numberOfTimes) { // Add calor
     let carbs = calorieObject.carbs.split("g")[0];
     let fat = calorieObject.fat.split("g")[0];
 
-    mealCard.querySelector(".food-macros").innerHTML =  calories + " kcal : " + protein + "P " + carbs + "C " + fat + "F";
-    increaseMacroCount(calories, protein, carbs, fat, numberOfTimes);
+    mealCard.querySelector(".food-macros").innerHTML =  calories + " kcal : " + protein + "P " + carbs + "C " + fat + "F"; // Adds macros for each meal card.
+    increaseMacroCount(calories, protein, carbs, fat, numberOfTimes); // Adds the macros to the total.
 }
 
-function increaseMacroCount(calories, protein, carbs, fat, numberOfTimes) { // Add macro count to the DOM
+function increaseMacroCount(calories, protein, carbs, fat, numberOfTimes) { // Add macro count to the Total.
     let prevKcal = Number(kcalSelector.innerHTML.split(" ")[0]);
     let prevProtein = Number(proteinSelector.innerHTML.split("P")[0]);
     let prevCarb = Number(carbsSelector.innerHTML.split("C")[0]);
@@ -161,17 +161,17 @@ function generateInstructions(mealCard, instructions, elem) { // Add instruction
 
 }
 
-export function displayMeal(MealTotal, nutritionItem, numberOfTimes, place) { // Displays everything on the DOM;
+export function displayMeal(MealTotal, nutritionItem, numberOfTimes, place) { // Displays an entire meal and all details;
 
-    const newMealCard = makeMealCard();
-    generateCalories(newMealCard, nutritionItem, numberOfTimes);
+    const newMealCard = makeMealCard(); // Make the empty meal card
+    generateCalories(newMealCard, nutritionItem, numberOfTimes); // 
     generateTitleImg(newMealCard, MealTotal.title, MealTotal.image);
     generateIngredients(newMealCard, MealTotal.extendedIngredients);
     generateInstructions(newMealCard, MealTotal.analyzedInstructions, MealTotal);
     newMealCard.querySelector(".mealNumber").innerHTML ="Meal " + mealcounter;
     mealcounter++
     newMealCard.querySelector(".portions").innerHTML = `1 of ${MealTotal.servings} portions`;
-    replaceMealNr(place, newMealCard);
+    replaceMealNr(place, newMealCard); // This will replace the animation card.
 
     // if (place == 0) {
     //     mealWrapper.appendChild(newMealCard);
@@ -191,14 +191,14 @@ function addToDom(element, number) { // Adds element to DOM under MealWrapper. S
     parent.insertBefore(element, parent.children[number-1]);
 }
 
-async function renewMeal() {
+async function renewMeal() { // Renew any of the meal cards using the refresh button.
     await removeCalories(number);
     mealcounter = number;
-    await generateMealFromCalories(savedArrayCalories[number-1], savedArrayMealType[number-1],number);
+    await generateMealFromCalories(savedArrayCalories[number-1], savedArrayMealType[number-1],number); // All current used meal info are saved in the arrays. (might be buggy if you change diet/allergy when doing this.)
     updateChart();
 }
 
-function removeCalories(MealNr) {
+function removeCalories(MealNr) { // Removes calories from the total based on the meal number.
     MealNr = MealNr - 1;
     let macroItem = mealWrapper.children[MealNr].children[2].querySelector(".food-macros").innerHTML.split(" ");
     let calorie = macroItem[0];
@@ -209,8 +209,8 @@ function removeCalories(MealNr) {
     increaseMacroCount(-calorie, -protein, -carbs, -fat, portions);
 }
 
-export function removeAllInfo() {
-    stopChart();
+export function removeAllInfo() { // Remove all info, useful for updating everything.
+    stopChart(); // stopping macro split chart.
     let counter = mealWrapper.children.length;
     for (let i = counter; i >= 1 ; i--) {
         removeCalories(i);
@@ -219,7 +219,7 @@ export function removeAllInfo() {
     mealcounter = 1;
 }
 
-function createLoadingMealDiv(number) {
+function createLoadingMealDiv(number) { // Makes the loading meal card.
     const divWrapper = document.createElement("div");
     divWrapper.classList.add("outsideDiv");
     const textdiv = document.createElement("div");
@@ -264,7 +264,7 @@ function createLoadingMealDiv(number) {
     return divWrapper;
 }
 
-export function addLoadingMealDivs(numberOfMeals) {
+export function addLoadingMealDivs(numberOfMeals) { // Function to add the loading meals, based on amount of meals.
     for (let i = 1; i <= numberOfMeals; i++) {
         document.querySelector(".mealWrapper").appendChild(createLoadingMealDiv(i));
     }
@@ -286,24 +286,24 @@ async function replaceMealNr(number, item) {
 
 let isRunning = false;
 
-export async function refreshMeal() {
+export async function refreshMeal() { // Makes it possible to refresh meals accurately. Not possible to spam it. (might be buggy if you change diet/allergy, as this is not saved.)
     if(isRunning) {
         return;
     }
     isRunning = true;
     for (let i = 0; i < mealWrapper.children.length; i++) {
-        if (mealWrapper.children[i].firstChild.children[1] === this) {
+        if (mealWrapper.children[i].firstChild.children[1] === this) { // As this function is added as onclick on the element, "this" refers to the corresponding meal card.
             await removeCalories(Number(i+1));
             await replaceMealNr(Number(i+1),createLoadingMealDiv(Number(i+1)));
             mealcounter = Number(i+1);
             await generateMealFromCalories(savedArrayCalories[i], savedArrayMealType[i],Number(i+1));
-            updateChart();
+            updateChart(); // Macro split chart updating.
         }
     }
     isRunning = false;
 }
 
-export function addError(number, message) {
+export function addError(number, message) { // Can add error to a specific input
     let item = document.querySelectorAll(".inputItemWrapper");
     let newItem = item[number];
     if (newItem.children.length < 3) {
@@ -314,8 +314,8 @@ export function addError(number, message) {
     }
     newItem.setAttribute("data-error", `${message}`);
 }
-
-export function removeError(number) {
+ 
+export function removeError(number) { // Can remove error to a specific input.
     try {
         let item = document.querySelectorAll(".inputItemWrapper");
         let newItem = item[number];

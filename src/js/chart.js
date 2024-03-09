@@ -9,7 +9,7 @@ export function generateChart() {
     let data1 = proteinSelector.innerHTML.split("P")[0]*4;
     let data2 = carbsSelector.innerHTML.split("C")[0]*4;
     let data3 = fatSelector.innerHTML.split("F")[0]*9;
-    console.log("Calories from chart: " + data1 + data2 + data3);
+    console.log("Calories from chart: " + data1 + " " + data2 + " " + data3);
     let chartData = [data1, data2, data3];
     chart = new Chart(document.getElementById('pie-chart'), {
         type: 'pie',

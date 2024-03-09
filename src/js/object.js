@@ -1,3 +1,4 @@
+// Only for testing purposes, to prevent overusage of API calls.
 export const item1 = {
     "vegetarian": false,
     "vegan": false,

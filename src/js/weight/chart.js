@@ -78,6 +78,7 @@ function addWeight(chart, weight, date=0) {
     updateWeight();
 }
 
+// Remove weight based on date:
 function removeWeight(chart, date) {
     const oldDate = chart.data.datasets[0].data;
     const index = oldDate.findIndex(dateItem => {
@@ -93,6 +94,7 @@ function removeWeight(chart, date) {
     updateWeight();
 }
 
+// Saves chart based on local files in browser
 function saveChartData() {
     if (myChart.data.datasets[0].data.length < 1) {
 
@@ -129,6 +131,7 @@ removeInput.addEventListener("keyup", function() {
     }
 });
 
+// Upon first login, load all local files.
 function loadLocalFiles() {
     const fetchedData = JSON.parse(localStorage.getItem("DataArray"));
     myChart.data.datasets[0].data = fetchedData;
@@ -192,7 +195,8 @@ function compareDates(date1, date2) { // If date1 is LESS or EQUAL than date2: r
     
 }
 
-function insertionSortDatesArray(arr) { // Sorts an array of date/weight object using insertion sort
+// Runtime: Linear. (due to only 1 element off at most for each sorting operation).
+function insertionSortDatesArray(arr) { // Sorts an array of date/weight objects using insertion sort.
     for (let i = 1; i < arr.length; i++) {
         let currentValue = arr[i];
         let j;
@@ -201,7 +205,7 @@ function insertionSortDatesArray(arr) { // Sorts an array of date/weight object 
         }
         arr[j+1] = currentValue;
     }
-    return arr;
+    return arr; 
 }
 
 function createDisplayPreviousElement(date, weight, change) {

@@ -40,34 +40,39 @@ export async function generateMealFromCalories(calories, typeOfDish, number=1) {
    
     console.log("MIN: " + minCal + "\n" + "MAX: " + maxCal);
 
-    let link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    let link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
 
     if (dietSelector.innerHTML != "") { // Diet selected
-    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + dietSelector.innerHTML.toLowerCase()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch${"diet=" + dietSelector.innerHTML.toLowerCase()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
     } else if (allergySelector.innerHTML != "") { // Allergy selected
-    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+    link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?${"intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
     }
     if (dietSelector.innerHTML != "" && allergySelector.innerHTML != "") { // Allergy and diet selected
-        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?query=any${"&diet=" + dietSelector.innerHTML.toLowerCase()}${"&intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&sortDirection=asc&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
+        link = `https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/complexSearch?${"diet=" + dietSelector.innerHTML.toLowerCase()}${"&intolerances=" + allergySelector.innerHTML.toLowerCase().split(", ").join()}&type=${typeOfDish}&fillIngredients=false&addRecipeInformation=false&ignorePantry=true&sort=random&minCalories=${minCal}&maxCalories=${maxCal}&number=10&limitLicense=false&ranking=2&instructionsRequired=true`;
     }
+    console.log("LINK: " + link)
 
     const optionsSearch = { // Options for API search (HIDE KEY)
         method: 'GET',
         headers: {
-            'X-RapidAPI-Key': '363ac49b8emsh6012e27c97d6ee5p10ad12jsn7e6ef5daf092',
-            'X-RapidAPI-Host': 'spoonacular-recipe-food-nutrition-v1.p.rapidapi.com'
+            'x-rapidapi-key': '363ac49b8emsh6012e27c97d6ee5p10ad12jsn7e6ef5daf092',
+            'x-rapidapi-host': 'spoonacular-recipe-food-nutrition-v1.p.rapidapi.com'
         }
     };
     
-    let resultList; // Will contain 10 items.
+    let resultList;
 
     await fetch(link, optionsSearch)
     .then(response => response.json())
-    .then(response => resultList = response.results) // Add result to resultList.
+    .then(data => {
+        console.log(data); // Log the raw response
+        resultList = data.results; 
+    })
     .catch(err => console.error(err));
 
     let firstID;
-    await validateAPISearchResults(resultList).then(result => { // Needs validation due to inconsitencies in the API.
+    console.log("RESULTLIST: " + resultList);
+    await validateAPISearchResults(resultList).then(result => { // Needs validation due to inconsistencies in the API.
         firstID = result;
     })
 
@@ -122,6 +127,7 @@ export async function getNutrition(id) { // Returns promise of nutrition for a m
 
 async function validateAPISearchResults(results) { // Returns first validated result (some data returns non-uniformly, returning first accurate result)
     let iteration = 0; 
+    console.log("RESULT IN VALIDATING: " + results);
     let current = results[iteration]; // results contains 10 items. Will go through all of them until finding an accurate one.
     while (iteration < results.length) {
         let Nutrition1 = current.nutrition.nutrients[0].amount; // Calories on the meal item

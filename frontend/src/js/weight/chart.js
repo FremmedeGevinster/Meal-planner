@@ -47,24 +47,25 @@ const config = {
 const myChart = new Chart(ctx, config);
 loadLocalFiles();
 
+// Adding weight to the graph
 function addWeight(chart, weight, date=0) {
     const oldDate = chart.data.datasets[0].data;
-    if (date == 0) {
+    if (date == 0) { // If no date added, use the current day
         date = new Date();
         dateString = date.getFullYear() + "-0" + Number(date.getMonth()+1) + "-" + date.getDate();
     } else {
         dateString = date;
     }
     let dateExists = false;
-    oldDate.forEach(elem => {
+    oldDate.forEach(elem => { // Checks if the date is already added
         if (elem.x == dateString) {
             dateExists = true;
             return;
         }
     });
-    if (dateExists) {
+    if (dateExists) { // If already added, do nothing
         return;
-    } else {
+    } else { // Add weight to the graph.
         weight = Number(weight).toFixed(1);
         const value = weight;
         const obj = {
@@ -78,28 +79,27 @@ function addWeight(chart, weight, date=0) {
     updateWeight();
 }
 
-// Remove weight based on date:
-function removeWeight(chart, date) {
-    const oldDate = chart.data.datasets[0].data;
-    const index = oldDate.findIndex(dateItem => {
-        return dateItem.x == date;
-    });
-    if (index == -1) {
-        console.log("Found no item to remove");
-    } else {
-        oldDate.splice(index,1);
-        chart.data.datasets[0].data = oldDate;
-        saveChartData();
-    } 
-    updateWeight();
-}
+// // Remove weight based on date:
+// function removeWeight(chart, date) {
+//     const oldDate = chart.data.datasets[0].data;
+//     const index = oldDate.findIndex(dateItem => {
+//         return dateItem.x == date;
+//     });
+//     if (index == -1) {
+//         console.log("Found no item to remove");
+//     } else {
+//         oldDate.splice(index,1);
+//         chart.data.datasets[0].data = oldDate;
+//         saveChartData();
+//     } 
+//     updateWeight();
+// }
 
 // Saves chart based on local files in browser
 function saveChartData() {
     if (myChart.data.datasets[0].data.length < 1) {
 
     } else {
-        console.log("SAVING");
         let dataArr = myChart.data.datasets[0].data;
         const sortedDataArray = insertionSortDatesArray(dataArr)
         localStorage.setItem("DataArray", JSON.stringify(sortedDataArray));
@@ -113,11 +113,11 @@ updateButton.addEventListener("click", function() {
     addWeight(myChart, weight, date);
 });
 
-removeButton.addEventListener("click", function() {
-    const dataToRemove = removeInput.value;
-    removeWeight(myChart,dataToRemove);
-    removeInput.value = "";
-});
+// removeButton.addEventListener("click", function() {
+//     const dataToRemove = removeInput.value;
+//     removeWeight(myChart,dataToRemove);
+//     removeInput.value = "";
+// });
 
 dateInput.addEventListener("keyup", function() {
     if (dateInput.value.length == 4 || dateInput.value.length == 7) {
@@ -125,11 +125,11 @@ dateInput.addEventListener("keyup", function() {
     }
 });
 
-removeInput.addEventListener("keyup", function() {
-    if (removeInput.value.length == 4 || removeInput.value.length == 7) {
-        removeInput.value += "-";
-    }
-});
+// removeInput.addEventListener("keyup", function() {
+//     if (removeInput.value.length == 4 || removeInput.value.length == 7) {
+//         removeInput.value += "-";
+//     }
+// });
 
 // Upon first login, load all local files.
 function loadLocalFiles() {
@@ -156,7 +156,6 @@ updateWeight();
 function fetchXLatestData(number) { // Returns an array of objects from the past "number" days. Fetches from local storage
     let fetchedData = JSON.parse(localStorage.getItem("DataArray"));
     if (number > fetchedData.length) {
-        console.log("Not enough data saved to display: " + number + " weight points");
         return;
     }
     const arr = []

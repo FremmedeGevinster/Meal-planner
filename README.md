@@ -19,6 +19,7 @@ This is a small hobby project from February 2023, which I cleaned up in December
 - Adjusts the number of portions for meals over 1200 kcal
 - Compares two calorie counts for each recipe and skips recipes where they don't match
 - Tracks weight over time in a graph, saved in the browser
+- Acceptable calorie deviation per meal (default at 50+- kcal).
 
 ## Built with
 
